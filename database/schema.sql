@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS members(
 
 );
 
+
+
+
 CREATE TABLE IF NOT EXISTS formations(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -33,6 +36,13 @@ CREATE TABLE IF NOT EXISTS formations(
     Foreign Key (centres_id) REFERENCES centres(id)
 
 );
+
+INSERT INTO formations(nom,centres_id) 
+VALUES('Développement web',1),
+('Design graphique',1),
+('Data',1),
+('Cybersécurité',1)
+
 
 CREATE TABLE IF NOT EXISTS logs(
     id INT AUTO_INCREMENT PRIMARY KEY,
