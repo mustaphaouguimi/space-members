@@ -6,10 +6,12 @@ if(!isset($_SESSION['user'])){
     exit;
 }
 $membres_id=$_SESSION['user']['id'];
-var_dump($membres_id);
 $members=$pdo->query("SELECT members.nom AS name,members.prenom AS prenom,members.email AS email,formations.nom AS formation_nom
  from members join formations on formations_id=formations.id where members.id=$membres_id;")->fetchAll(PDO::FETCH_ASSOC);
+ $formations=$pdo->query("SELECT * FROM formations");
 
+$last_log=$pdo->query("SELECT date_logs from logs where members_id=2 order by date_logs DESC limit 1;")->fetchColumn(); 
+$date=new DateTime($last_log);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,19 +22,38 @@ $members=$pdo->query("SELECT members.nom AS name,members.prenom AS prenom,member
 </head>
 <body>
     <h1>Mon profile</h1>
-    <form action="">
+    <form action="modifier.php" method="POST">
         <?php foreach($members as $member):?>
-        <label for="nom">nom</label>
-        <input type="text" value="<?=$member['name']?>">
+        <label for="nom" >nom</label>
+        <input type="text" name='nom' value="<?=$member['name']?>">
         <label for="prenom">prénom</label>
-        <input type="text" value='<?=$member['prenom']?>'>
+        <input type="text" name='prenom' value='<?=$member['prenom']?>'>
         <label for="email">email</label>
-        <input type="text" type="email" value='<?=$member['email']?>'>
+        <input type="text" type="email" name='email' value='<?=$member['email']?>'>
         <label for="formation">formation</label>
-        <input type="text" value='<?=$member['formation_nom']?>'>
+        <select name="formations_id">
+       <?php foreach($formations as $formation): ?>
+
+        <option 
+            value="<?= $formation['id'] ?>"
+            <?= $member['formation_nom'] == $formation['nom'] ? 'selected' : '' ?>
+        >
+            <?= htmlspecialchars($formation['nom']) ?>
+        </option>
+
+      <?php endforeach; ?>
+
+</select>
         <?php endforeach;?>
-        <button type="submit">modifier</button>
-        <button type="submit">supprimer</button>
+        <p>Dernière connexion : <span><?=$date->format('d/m/Y à H:i');?></span></p>
+            <button type="submit">modifier</button>
+            <button type="submit">supprimer</button>
+
+    </form>
+    
+
+    <form action="logout.php" method="POST">
+        <button type="submit">logout</button>
     </form>
 
 </body>

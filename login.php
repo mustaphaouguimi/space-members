@@ -9,7 +9,7 @@
 <form method="POST" action="logtraitement.php">
 <input type="text" id="email" name="email" placeholder="email">
 <input type="password" id="password" name="password" placeholder="password">
-<button type="submit">send</button>
+<button type="submit">Se connecter</button>
 <a href="register.php">
     <button type="button">register</button>
 </a>

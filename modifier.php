@@ -1,0 +1,26 @@
+<?php
+require 'config/database.php';
+session_start();
+if(!isset($_SESSION['user'])){
+    header('Location: login.php');
+    exit;
+}
+
+$members_id=$_SESSION['user']['id'];
+if($_SERVER['REQUEST_METHOD']=='POST'){
+    $nom=$_POST['nom'];
+    $prenom=$_POST['prenom'];
+    $email=$_POST['email'];
+    $formation_id=$_POST['formations_id'];
+    $stmt= $pdo->prepare('UPDATE members SET nom=:nom, prenom=:prenom, email=:email,formations_id=:formation_id WHERE id=:id' );
+    $stmt->execute([
+        'nom'=>$nom,
+        'prenom'=>$prenom,
+        'email'=>$email,
+        'formation_id' => $formation_id,
+        'id'=>$members_id
+    ]);
+    header('Location: profile.php');
+    exit;
+    }
+
