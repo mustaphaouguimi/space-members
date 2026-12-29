@@ -29,7 +29,9 @@ $centres=$pdo->query("SELECT * FROM centres")
     <?php endforeach ;?>
 </select>
 <button type="submit">send</button>
-
+<a href="login.php">
+    <button type="button">Login</button>
+</a>
  </form>
  <?php if (isset($_GET['error'])): ?>
     <p style="color: red;">
