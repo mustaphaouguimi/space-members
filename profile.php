@@ -10,8 +10,7 @@ $members=$pdo->query("SELECT members.nom AS name,members.prenom AS prenom,member
  from members join formations on formations_id=formations.id where members.id=$membres_id;")->fetchAll(PDO::FETCH_ASSOC);
  $formations=$pdo->query("SELECT * FROM formations");
 
-$last_log=$pdo->query("SELECT date_logs from logs where members_id=2 order by date_logs DESC limit 1;")->fetchColumn(); 
-$date=new DateTime($last_log);
+$last_log = $pdo->query("SELECT date_logs FROM logs WHERE members_id=$membres_id ORDER BY date_logs DESC LIMIT 1")->fetchColumn();$date=new DateTime($last_log);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,7 +24,7 @@ $date=new DateTime($last_log);
     <form action="modifier.php" method="POST">
         <?php foreach($members as $member):?>
         <label for="nom" >nom</label>
-        <input type="text" name='nom' value="<?=$member['name']?>">
+        <input type="text" name='nom' require value="<?=$member['name']?>">
         <label for="prenom">prénom</label>
         <input type="text" name='prenom' value='<?=$member['prenom']?>'>
         <label for="email">email</label>
@@ -46,8 +45,8 @@ $date=new DateTime($last_log);
 </select>
         <?php endforeach;?>
         <p>Dernière connexion : <span><?=$date->format('d/m/Y à H:i');?></span></p>
-            <button type="submit">modifier</button>
-            <button type="submit">supprimer</button>
+           <button type="submit" name="action" value="modifier">modifier</button>
+           <button type="submit" name="action" value="supprimer" onclick="return confirm('êtes vous sûre?')">supprimer</button>
 
     </form>
     

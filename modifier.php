@@ -8,6 +8,7 @@ if(!isset($_SESSION['user'])){
 
 $members_id=$_SESSION['user']['id'];
 if($_SERVER['REQUEST_METHOD']=='POST'){
+    if($_POST["action"]=="modifier"){
     $nom=$_POST['nom'];
     $prenom=$_POST['prenom'];
     $email=$_POST['email'];
@@ -22,5 +23,15 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     ]);
     header('Location: profile.php');
     exit;
+    }elseif($_POST["action"]=="supprimer"){
+        $stmt=$pdo->prepare("DELETE FROM members where id=:id");
+        $stmt->execute([
+            "id"=>$members_id
+        ]);
+        session_unset();
+        session_destroy();
+        header('Location: index.php');
+        exit;
+    }
     }
 

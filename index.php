@@ -1,4 +1,7 @@
 <?php
+session_start();
+$errors=$_SESSION['erreur_register']??'';
+unset($_SESSION['erreur_register']);
 require 'config/database.php';
 $formations=$pdo->query("SELECT * FROM formations");
 $centres=$pdo->query("SELECT * FROM centres")
@@ -33,10 +36,8 @@ $centres=$pdo->query("SELECT * FROM centres")
     <button type="button">Login</button>
 </a>
  </form>
- <?php if (isset($_GET['error'])): ?>
-    <p style="color: red;">
-        <?= htmlspecialchars($_GET['error']) ?>
-    </p>
+ <?php if ($errors !== ''): ?>
+    <p style="color: red;"><?= htmlspecialchars($errors) ?></p>
 <?php endif; ?>
 </body>
 </html>

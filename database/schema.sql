@@ -1,7 +1,7 @@
 
 DROP DATABASE IF EXISTS espace_member_db;
 
-CREATE DATABASE espace_member_db
+CREATE DATABASE espace_member_db;
 CHARACTER SET utf8mb4;
 
 USE espace_member_db;
